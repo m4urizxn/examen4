@@ -21,7 +21,7 @@ public class HomeController : Controller
         catch (HttpRequestException)
         {
             ViewBag.Error = "No se pudo conectar con la API. Compruebe que ApiCampeonato esté ejecutándose en http://localhost:5071.";
-            return View([]);
+            return View(new List<Posicion>());
         }
     }
 
