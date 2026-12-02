@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
 using MvcCampeonato.Models;
 
@@ -6,9 +7,22 @@ namespace MvcCampeonato.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly IHttpClientFactory _httpClientFactory;
+    public HomeController(IHttpClientFactory httpClientFactory) => _httpClientFactory = httpClientFactory;
+
+    public async Task<IActionResult> Index(int campeonatoId = 1, int? fecha = null)
     {
-        return View();
+        var ruta = fecha.HasValue ? $"api/posiciones/{campeonatoId}/{fecha}" : $"api/posiciones/{campeonatoId}";
+        try
+        {
+            var client = _httpClientFactory.CreateClient("ApiCampeonato");
+            return View(await client.GetFromJsonAsync<List<Posicion>>(ruta) ?? []);
+        }
+        catch (HttpRequestException)
+        {
+            ViewBag.Error = "No se pudo conectar con la API. Compruebe que ApiCampeonato esté ejecutándose en http://localhost:5071.";
+            return View([]);
+        }
     }
 
     public IActionResult Privacy()

@@ -1,8 +1,10 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@model List<MvcCampeonato.Models.Posicion>
+@{ ViewData["Title"] = "Tabla de posiciones"; }
+<div class="container py-4">
+    <h1>Campeonato de fútbol</h1>
+    <p class="lead">Tabla de posiciones calculada desde ApiCampeonato.</p>
+    @if (ViewBag.Error is string error) { <div class="alert alert-warning">@error</div> }
+    <table class="table table-striped"><thead><tr><th>Pos.</th><th>Equipo</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DG</th><th>PTS</th></tr></thead><tbody>
+    @foreach (var p in Model) { <tr><td>@p.Numero</td><td>@p.Equipo</td><td>@p.PJ</td><td>@p.PG</td><td>@p.PE</td><td>@p.PP</td><td>@p.GF</td><td>@p.GC</td><td>@p.DG</td><td><strong>@p.PTS</strong></td></tr> }
+    </tbody></table>
 </div>

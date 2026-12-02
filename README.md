@@ -19,3 +19,7 @@ El repositorio incluye `render.yaml` y Dockerfiles separados. En Render elija **
 - `Api__BaseUrl`: URL pública de la API terminada en `/`, por ejemplo `https://api-campeonato.onrender.com/`.
 
 Antes del primer despliegue, ejecute `database/BDCampeonato.sql` en la base Azure SQL. Luego registre los usuarios de prueba en esa base; el rol debe ser `Administrador` o `Usuario`.
+
+## Ejecución local
+
+Ejecute `database/BDCampeonato.sql` desde SSMS en la instancia SQL Server local. En dos terminales distintas ejecute `dotnet run --project ApiCampeonato` y `dotnet run --project MvcCampeonato`. La API queda en `http://localhost:5071/openapi/v1.json` y el MVC en `http://localhost:5076`. El usuario de prueba es `admin@campeonato.local` con contraseña `Admin123*`.

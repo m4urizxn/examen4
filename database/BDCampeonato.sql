@@ -7,3 +7,6 @@ CREATE TABLE Jornadas (Id INT IDENTITY PRIMARY KEY, CampeonatoId INT NOT NULL RE
 CREATE TABLE Partidos (Id INT IDENTITY PRIMARY KEY, JornadaId INT NOT NULL REFERENCES Jornadas(Id), EquipoLocalId INT NOT NULL REFERENCES Equipos(Id), EquipoVisitanteId INT NOT NULL REFERENCES Equipos(Id), FechaHora DATETIME2 NOT NULL, Estadio NVARCHAR(100), Estado INT NOT NULL DEFAULT 0, CHECK(EquipoLocalId<>EquipoVisitanteId));
 CREATE TABLE Resultados (Id INT IDENTITY PRIMARY KEY, PartidoId INT NOT NULL UNIQUE REFERENCES Partidos(Id), GolesLocal INT NOT NULL CHECK(GolesLocal>=0), GolesVisitante INT NOT NULL CHECK(GolesVisitante>=0), FechaRegistro DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME());
 CREATE TABLE Usuarios (Id INT IDENTITY PRIMARY KEY, Nombre NVARCHAR(100) NOT NULL, Correo NVARCHAR(150) NOT NULL UNIQUE, PasswordHash NVARCHAR(300) NOT NULL, Rol NVARCHAR(30) NOT NULL, Activo BIT NOT NULL DEFAULT 1);
+GO
+INSERT INTO Usuarios (Nombre, Correo, PasswordHash, Rol, Activo)
+VALUES ('Administrador', 'admin@campeonato.local', 'ClvD40JDLxutkv/VG3hTQ+xykGzbpqJhMQYLAI54ZlY=', 'Administrador', 1);
