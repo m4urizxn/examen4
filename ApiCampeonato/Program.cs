@@ -1,0 +1,13 @@
+using ApiCampeonato.Data;
+using ApiCampeonato.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+var builder=WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<CampeonatoDbContext>(o=>o.UseSqlServer(builder.Configuration.GetConnectionString("Campeonato")??"Server=(localdb)\\MSSQLLocalDB;Database=BDCampeonato;Trusted_Connection=True;TrustServerCertificate=True"));
+builder.Services.AddScoped<FixtureService>(); builder.Services.AddScoped<TokenService>(); builder.Services.AddControllers();
+var key=builder.Configuration["Jwt:Key"]??"ClaveDeDesarrolloSeguraParaCampeonato2026!";
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o=>o.TokenValidationParameters=new(){ValidateIssuer=true,ValidateAudience=true,ValidateLifetime=true,ValidateIssuerSigningKey=true,ValidIssuer=builder.Configuration["Jwt:Issuer"]??"ApiCampeonato",ValidAudience=builder.Configuration["Jwt:Audience"]??"MvcCampeonato",IssuerSigningKey=new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key))});
+builder.Services.AddAuthorization(); builder.Services.AddOpenApi();
+var app=builder.Build(); app.MapOpenApi(); app.UseAuthentication();app.UseAuthorization();app.MapControllers();app.Run();

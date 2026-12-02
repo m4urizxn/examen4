@@ -1,0 +1,10 @@
+using System.ComponentModel.DataAnnotations;
+namespace ApiCampeonato.Models;
+public class Equipo { public int Id {get;set;} [Required] public string Nombre {get;set;}=""; public string Ciudad {get;set;}=""; public string Estadio {get;set;}=""; public string Entrenador {get;set;}=""; public string? Escudo {get;set;} public bool Activo {get;set;}=true; }
+public class Campeonato { public int Id {get;set;} [Required] public string Nombre {get;set;}=""; public int Anio {get;set;} public DateOnly FechaInicio {get;set;} public DateOnly FechaFin {get;set;} public bool Activo {get;set;}=true; public ICollection<Jornada> Jornadas {get;set;}=new List<Jornada>(); }
+public class Jornada { public int Id {get;set;} public int CampeonatoId {get;set;} public int Numero {get;set;} public DateOnly FechaProgramada {get;set;} public ICollection<Partido> Partidos {get;set;}=new List<Partido>(); }
+public enum EstadoPartido { Programado, EnJuego, Finalizado, Suspendido }
+public class Partido { public int Id {get;set;} public int JornadaId {get;set;} public Jornada Jornada {get;set;}=null!; public int EquipoLocalId {get;set;} public int EquipoVisitanteId {get;set;} public Equipo Local {get;set;}=null!; public Equipo Visitante {get;set;}=null!; public DateTime FechaHora {get;set;} public string Estadio {get;set;}=""; public EstadoPartido Estado {get;set;}=EstadoPartido.Programado; public Resultado? Resultado {get;set;} }
+public class Resultado { public int Id {get;set;} public int PartidoId {get;set;} public int GolesLocal {get;set;} public int GolesVisitante {get;set;} public DateTime FechaRegistro {get;set;}=DateTime.UtcNow; }
+public class Usuario { public int Id {get;set;} public string Nombre {get;set;}=""; public string Correo {get;set;}=""; public string PasswordHash {get;set;}=""; public string Rol {get;set;}="Usuario"; public bool Activo {get;set;}=true; }
+public record ResultadoRequest(int GolesLocal,int GolesVisitante); public record LoginRequest(string Correo,string Password); public record PosicionDto(int Posicion,string Equipo,int PJ,int PG,int PE,int PP,int GF,int GC,int DG,int PTS);

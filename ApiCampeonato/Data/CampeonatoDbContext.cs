@@ -1,0 +1,4 @@
+using ApiCampeonato.Models;
+using Microsoft.EntityFrameworkCore;
+namespace ApiCampeonato.Data;
+public class CampeonatoDbContext(DbContextOptions<CampeonatoDbContext> options) : DbContext(options) { public DbSet<Equipo> Equipos=>Set<Equipo>(); public DbSet<Campeonato> Campeonatos=>Set<Campeonato>(); public DbSet<Jornada> Jornadas=>Set<Jornada>(); public DbSet<Partido> Partidos=>Set<Partido>(); public DbSet<Resultado> Resultados=>Set<Resultado>(); public DbSet<Usuario> Usuarios=>Set<Usuario>(); protected override void OnModelCreating(ModelBuilder b) { b.Entity<Equipo>().HasIndex(x=>x.Nombre).IsUnique(); b.Entity<Resultado>().HasIndex(x=>x.PartidoId).IsUnique(); b.Entity<Partido>().HasOne(x=>x.Local).WithMany().HasForeignKey(x=>x.EquipoLocalId).OnDelete(DeleteBehavior.Restrict); b.Entity<Partido>().HasOne(x=>x.Visitante).WithMany().HasForeignKey(x=>x.EquipoVisitanteId).OnDelete(DeleteBehavior.Restrict); } }

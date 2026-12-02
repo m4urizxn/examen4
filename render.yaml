@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: api-campeonato
+    runtime: docker
+    dockerfilePath: ./ApiCampeonato/Dockerfile
+    dockerContext: .
+    healthCheckPath: /openapi/v1.json
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__Campeonato
+        sync: false
+      - key: Jwt__Issuer
+        value: ApiCampeonato
+      - key: Jwt__Audience
+        value: MvcCampeonato
+      - key: Jwt__Key
+        generateValue: true
+  - type: web
+    name: mvc-campeonato
+    runtime: docker
+    dockerfilePath: ./MvcCampeonato/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Api__BaseUrl
+        sync: false

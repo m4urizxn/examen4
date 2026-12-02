@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ApiCampeonato/ApiCampeonato.csproj" />
+  <Project Path="MvcCampeonato/MvcCampeonato.csproj" />
+  <Project Path="examen4/examen4.csproj" />
+</Solution>
